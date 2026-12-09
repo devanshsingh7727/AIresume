@@ -1,17 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import './App.css';
 import { Chapter } from './components/Chapter';
+import { SentinelDemo } from './components/SentinelDemo';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 import {
   person,
   proof,
-  chapters,
+  launch,
+  also,
+  sentinelCopy,
+  thesisCopy,
   experience,
   skills,
   education,
   certifications,
   achievements,
-  marquee,
 } from './data/profile';
 
 const Preloader: React.FC<{ onDone: () => void }> = ({ onDone }) => {
@@ -67,10 +70,6 @@ const App: React.FC = () => {
 
       <main id="top">
         <section className="hero" aria-labelledby="hero-title">
-          <div className="hero__ghost" aria-hidden="true">
-            <span>{person.first}</span>
-            <span>{person.last}</span>
-          </div>
           <p className="hero__eyebrow">
             {person.role} · {person.location}
           </p>
@@ -104,31 +103,98 @@ const App: React.FC = () => {
           </ul>
 
           <nav className="index" aria-label="Selected work index">
-            {chapters.map((c) => (
-              <a key={c.id} href={`#${c.id}`} style={{ '--accent': c.accent } as React.CSSProperties}>
-                <i aria-hidden="true" />
-                <span>{c.index}</span> {c.title}
-              </a>
-            ))}
+            <a href="#sentinel">SENTINEL Protocol</a>
+            <a href="#thesis">Clinical QA thesis</a>
+            <a href="#myradiq">MyRadiq</a>
+            <a href="#also">BuildaCopilot · LocalLLMChat</a>
           </nav>
         </section>
 
-        <div className="marquee" aria-hidden="true">
-          <div className="marquee__track">
-            {[...marquee, ...marquee].map((m, i) => (
-              <span key={i}>{m}</span>
+        <section id="work" className="case case--sentinel" style={{ '--accent': '#3dff9a' } as React.CSSProperties} aria-labelledby="sentinel">
+          <div className="case__copy">
+            <p className="kicker">{sentinelCopy.kicker}</p>
+            <h2 id="sentinel">{sentinelCopy.title}</h2>
+            <p className="case__body">{sentinelCopy.body}</p>
+            <div className="hardcall">
+              <h3>The hard call</h3>
+              <p>{sentinelCopy.hardCall}</p>
+            </div>
+            <ul className="chip-row" aria-label="Technologies">
+              {sentinelCopy.stack.map((s) => (
+                <li key={s} className="chip">
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <SentinelDemo />
+        </section>
+
+        <section id="thesis" className="case case--thesis" style={{ '--accent': '#ff6ec7' } as React.CSSProperties} aria-labelledby="thesis-title">
+          <div className="case__copy">
+            <p className="kicker">{thesisCopy.kicker}</p>
+            <h2 id="thesis-title">{thesisCopy.title}</h2>
+            <p className="case__body">{thesisCopy.body}</p>
+            <div className="hardcall">
+              <h3>The hard call</h3>
+              <p>{thesisCopy.hardCall}</p>
+            </div>
+            <ul className="chip-row" aria-label="Technologies">
+              {thesisCopy.stack.map((s) => (
+                <li key={s} className="chip">
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <ol className="pipeline">
+            {thesisCopy.steps.map((st, i) => (
+              <li key={st.name}>
+                <span className="pipeline__n">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{st.name}</h3>
+                  <p>{st.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <Chapter data={launch} />
+
+        <section id="also" className="block" aria-labelledby="also-title">
+          <h2 id="also-title" className="block__title">
+            Also shipped
+          </h2>
+          <div className="cards">
+            {also.map((c) => (
+              <article key={c.id} className="card" style={{ '--accent': c.accent } as React.CSSProperties}>
+                <img
+                  src={`${process.env.PUBLIC_URL}/media/${c.id}/f_0024.webp`}
+                  alt=""
+                  width={160}
+                  height={160}
+                  loading="lazy"
+                />
+                <p className="kicker">{c.kicker}</p>
+                <h3>{c.title}</h3>
+                <p>{c.body}</p>
+                <ul className="chip-row" aria-label="Technologies">
+                  {c.stack.map((s) => (
+                    <li key={s} className="chip">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+                {c.link && (
+                  <a href={c.link.href} target="_blank" rel="noopener noreferrer">
+                    {c.link.label} <span aria-hidden="true">→</span>
+                  </a>
+                )}
+              </article>
             ))}
           </div>
-        </div>
-
-        <div id="work" className="work-intro">
-          <h2>Selected work</h2>
-          <p>Five projects, one pipeline: data, model, agent, product, production. Scroll to turn each one.</p>
-        </div>
-
-        {chapters.map((c) => (
-          <Chapter key={c.id} data={c} />
-        ))}
+        </section>
 
         <section id="experience" className="block" aria-labelledby="exp-title">
           <h2 id="exp-title" className="block__title">
@@ -203,12 +269,8 @@ const App: React.FC = () => {
       </main>
 
       <footer id="contact" className="contact">
-        <h2>
-          Let’s build
-          <br />
-          something.
-        </h2>
-        <p>Open to AI/ML, GenAI and full-stack engineering roles in Dublin and remote.</p>
+        <h2>Contact</h2>
+        <p>Open to AI/ML, GenAI and full-stack engineering roles. Dublin or remote.</p>
         <div className="hero__cta">
           <a className="btn btn--solid" href={`mailto:${person.email}`}>
             {person.email}
@@ -223,9 +285,6 @@ const App: React.FC = () => {
             Download CV
           </a>
         </div>
-        <small>
-          Hero objects generated with OpenMontage (OpenAI image + xAI video), then scrubbed with scroll.
-        </small>
       </footer>
     </div>
   );

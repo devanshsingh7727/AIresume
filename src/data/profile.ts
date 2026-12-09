@@ -26,111 +26,88 @@ export const proof = [
 
 export interface Chapter {
   id: string;
-  index: string;
   title: string;
-  ghost: string;
   kicker: string;
   accent: string;
   glow: string;
   frames: number;
   blurb: string;
-  points: string[];
+  body: string;
   stack: string[];
   link?: { href: string; label: string };
 }
 
-export const chapters: Chapter[] = [
-  {
-    id: 'sentinel',
-    index: '01',
-    title: 'SENTINEL Protocol',
-    ghost: 'SENTINEL',
-    kicker: '1st Prize, Citi Upstart Global',
-    accent: '#3dff9a',
-    glow: 'rgba(25, 230, 140, 0.34)',
-    frames: 48,
-    blurb: 'Real-time multi-agent sepsis detection with a clinician always in the loop.',
-    points: [
-      'A deliberating council of four specialist agents (clinical rules, XGBoost predictor, TF-IDF narrative analyst, carbon budget controller) plus an orchestrator with 3-stage cross-examination.',
-      'Colour-coded GREEN / YELLOW / RED alerts with per-agent reasoning, degrading safely to deterministic rules if the AI is offline.',
-      'Tiered inference: 80% of routine cases handled by lightweight rules, large-model deliberation reserved for the ambiguous ones.',
-    ],
-    stack: ['Python', 'FastAPI', 'WebSocket', 'XGBoost', 'scikit-learn', 'xAI Grok'],
-  },
-  {
-    id: 'myradiq',
-    index: '02',
-    title: 'MyRadiq',
-    ghost: 'MYRADIQ',
-    kicker: '#31 on ProductHunt · Balderton Launched',
-    accent: '#a48bff',
-    glow: 'rgba(120, 90, 255, 0.36)',
-    frames: 48,
-    blurb: 'AI product intelligence that improves PM and developer communication.',
-    points: [
-      'Founded and shipped it on iOS and Android with React Native, from prototype to public release.',
-      'LLM insight generation and natural-language queries over development data with vector retrieval, so product managers get answers without engineering support.',
-      'OAuth 2.0 / OIDC SSO, AES-256 at rest, TLS 1.3 in transit, Terraform-managed environments, Prometheus and Grafana observability.',
-    ],
-    stack: ['Next.js', 'Node.js', 'React Native', 'MongoDB', 'PostgreSQL', 'Pinecone', 'Terraform'],
-    link: { href: 'https://producthunt.com/posts/myradiq', label: 'View on ProductHunt' },
-  },
+// The one pinned, scroll-scrubbed moment (generated with OpenMontage).
+export const launch: Chapter = {
+  id: 'myradiq',
+  title: 'MyRadiq',
+  kicker: '#31 on ProductHunt · Balderton Launched',
+  accent: '#a48bff',
+  glow: 'rgba(120, 90, 255, 0.36)',
+  frames: 48,
+  blurb: 'Product managers ask in plain language and get answers from development data.',
+  body:
+    'Founded and shipped on iOS and Android with React Native, from prototype to public release. LLM insight generation and vector retrieval mean answers come without an engineer in the loop. It launched at #31 on ProductHunt and earned a place in Balderton Launched, Balderton Capital’s founder cohort.',
+  stack: ['Next.js', 'Node.js', 'React Native', 'MongoDB', 'PostgreSQL', 'Pinecone', 'Terraform'],
+  link: { href: 'https://producthunt.com/posts/myradiq', label: 'View on ProductHunt' },
+};
+
+export interface Card {
+  id: string;
+  title: string;
+  kicker: string;
+  accent: string;
+  body: string;
+  stack: string[];
+  link?: { href: string; label: string };
+}
+
+export const also: Card[] = [
   {
     id: 'copilot',
-    index: '03',
     title: 'BuildaCopilot',
-    ghost: 'COPILOT',
     kicker: 'AI agent marketplace',
     accent: '#ffb23d',
-    glow: 'rgba(255, 150, 20, 0.34)',
-    frames: 48,
-    blurb: 'Build, publish and monetise LLM-powered copilots.',
-    points: [
-      '50+ secure APIs with JWT, OAuth 2.0, rate limiting and token-based metering.',
-      'Streaming chat with real-time agent orchestration and MCP-compliant tool interfaces.',
-      'PayPal payments, Azure deployment, Terraform-managed Docker containers.',
-    ],
-    stack: ['Next.js', 'Node.js', 'MongoDB', 'LangChain', 'OpenAI API', 'Azure', 'Docker'],
-    link: { href: 'https://buildacopilot.com', label: 'Visit buildacopilot.com' },
+    body: 'Build, publish and monetise LLM-powered copilots. 50+ secure APIs (JWT, OAuth 2.0, rate limiting, token-based metering), streaming chat with real-time agent orchestration and MCP-compliant tool interfaces, PayPal payments, Azure deployment.',
+    stack: ['Next.js', 'Node.js', 'LangChain', 'Azure', 'Docker'],
+    link: { href: 'https://buildacopilot.com', label: 'buildacopilot.com' },
   },
   {
     id: 'localllm',
-    index: '04',
     title: 'LocalLLMChat',
-    ghost: 'LOCAL-LLM',
     kicker: 'On-device LLM + RAG',
     accent: '#5fd8ff',
-    glow: 'rgba(60, 200, 255, 0.30)',
-    frames: 48,
-    blurb: 'Private by construction: the model and the documents never leave the phone.',
-    points: [
-      'Quantised inference (ONNX Runtime, int4/int8, GGUF) fully on-device for offline chat and document Q&A.',
-      'On-device RAG with local embeddings, vector retrieval and multi-format ingestion.',
-      '~1.5 s median response across 3 test devices via runtime tuning and speculative decoding.',
-    ],
+    body: 'Private by construction: quantised inference (ONNX Runtime, int4/int8, GGUF) runs fully on the device, with on-device RAG over local documents. About 1.5 s median response across 3 test devices, via runtime tuning and speculative decoding.',
     stack: ['React Native', 'TypeScript', 'ONNX Runtime', 'SQLite vectors'],
-    link: {
-      href: 'https://github.com/ai-engineer-devansh-singh/localllmchat',
-      label: 'Source on GitHub',
-    },
-  },
-  {
-    id: 'thesis',
-    index: '05',
-    title: 'Clinical QA for Migraine',
-    ghost: 'THESIS',
-    kicker: 'MSc thesis',
-    accent: '#ff6ec7',
-    glow: 'rgba(255, 70, 180, 0.32)',
-    frames: 48,
-    blurb: 'Retrieval that understands clinical nuance, not just keywords.',
-    points: [
-      'Fine-tuned ClinicalBERT assertion classifier, an ICHD-3 temporal knowledge graph and GraphSAGE learned retrieval.',
-      'A 150-question verified benchmark and a Clinical Reliability Score covering correctness, clinical safety, source attribution and confidence calibration.',
-    ],
-    stack: ['Python', 'PyTorch', 'ClinicalBERT', 'GraphSAGE', 'Knowledge graphs'],
+    link: { href: 'https://github.com/ai-engineer-devansh-singh/localllmchat', label: 'Source on GitHub' },
   },
 ];
+
+// "The hard call" lines are paraphrased from cv.md / article-digest.md only.
+export const sentinelCopy = {
+  kicker: '1st Prize, Citi Upstart Global',
+  title: 'SENTINEL Protocol',
+  body: 'Real-time sepsis detection where a council of four specialist agents (clinical rules, an XGBoost predictor, a TF-IDF narrative analyst and a carbon budget controller) is cross-examined by an orchestrator, with a clinician always in the loop.',
+  hardCall:
+    'Most cases don’t need a large model. Lightweight deterministic rules handle about 80% of routine cases and the large model only deliberates on the ambiguous ones, so alerts stay sub-second and the system keeps working if the AI is offline.',
+  stack: ['Python', 'FastAPI', 'WebSocket', 'XGBoost', 'scikit-learn', 'xAI Grok'],
+};
+
+export const thesisCopy = {
+  kicker: 'MSc thesis',
+  title: 'Clinical QA for migraine',
+  body: 'A question-answering system for migraine diagnosis and treatment, evaluated on a 150-question verified benchmark.',
+  hardCall:
+    'Generic RAG blurs clinical nuance. Whether a symptom is present, ruled out or only possible is encoded in the retrieval structure itself, not left to the language model to guess.',
+  stack: ['Python', 'PyTorch', 'ClinicalBERT', 'GraphSAGE', 'Knowledge graphs'],
+  steps: [
+    { name: 'Assertion classifier', detail: 'Fine-tuned ClinicalBERT labels each statement: present, absent, possible, conditional or negated.' },
+    { name: 'Temporal knowledge graph', detail: 'Built from ICHD-3: symptoms, diagnoses, treatments and contraindications, linked by precedes, co-occurs and excludes.' },
+    { name: 'GraphSAGE retrieval', detail: 'Learned embeddings over the graph, so candidates are scored by graph proximity plus assertion and temporal relevance.' },
+    { name: 'Dual-mode answer', detail: 'Extract an answer with a citation from graph evidence, or generate one grounded in retrieved context when the graph is not enough.' },
+    { name: 'Clinical Reliability Score', detail: 'Judges correctness, clinical safety, source attribution and confidence calibration.' },
+  ],
+};
 
 export interface Role {
   when: string;
@@ -236,8 +213,4 @@ export const achievements = [
   'Top Quarterly Performance recognition, Deloitte USI',
   'Erasmus+ Blended Intensive Programme, ICAM Toulouse (Jun–Jul 2026)',
   'Published at ICSMDI 2023: blockchain and smart contracts review',
-];
-
-export const marquee = [
-  'LLMs', 'Multi-agent systems', 'RAG', 'React Native', 'Next.js', 'Kubernetes', 'Terraform', 'Knowledge graphs', 'On-device inference', 'Observability',
 ];

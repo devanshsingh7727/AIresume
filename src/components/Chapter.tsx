@@ -117,9 +117,6 @@ export const Chapter: React.FC<{ data: ChapterData }> = ({ data }) => {
       aria-labelledby={`${data.id}-title`}
     >
       <div className="chapter__pin">
-        <div className="chapter__ghost" aria-hidden="true">
-          {data.ghost}
-        </div>
         <div className="chapter__stage">
           <canvas
             ref={canvasRef}
@@ -129,18 +126,12 @@ export const Chapter: React.FC<{ data: ChapterData }> = ({ data }) => {
           />
         </div>
         <div className="chapter__copy">
-          <p className="chapter__index">
-            <span>{data.index}</span> / 05 · {data.kicker}
-          </p>
+          <p className="chapter__index">{data.kicker}</p>
           <h2 id={`${data.id}-title`} className="chapter__title">
             {data.title}
           </h2>
           <p className="chapter__blurb">{data.blurb}</p>
-          <ul className="chapter__points">
-            {data.points.map((p) => (
-              <li key={p}>{p}</li>
-            ))}
-          </ul>
+          <p className="chapter__body">{data.body}</p>
           <ul className="chip-row" aria-label="Technologies">
             {data.stack.map((s) => (
               <li key={s} className="chip">
