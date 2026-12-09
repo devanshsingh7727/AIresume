@@ -114,7 +114,7 @@ export const layers: Layer[] = [
     word: 'INTELLIGENCE',
     what: 'What decides',
     line: 'The part that makes the decisions.',
-    bg: '#FF8FC8',
+    bg: '#FF7A2F',
     ink: '#0B0B0B',
     mute: 'rgba(11,11,11,0.72)',
     object: 'intelligence',

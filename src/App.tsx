@@ -1,7 +1,6 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import './App.css';
 import { Layer } from './components/Layer';
-import { SentinelDemo } from './components/SentinelDemo';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 import {
   person,
@@ -54,38 +53,18 @@ const Dots: React.FC<{ on: number[] }> = ({ on }) => (
   </span>
 );
 
-const StoryFilm: React.FC<{ reduced: boolean }> = ({ reduced }) => {
-  const ref = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const v = ref.current;
-    if (!v || reduced || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) v.play().catch(() => undefined);
-          else v.pause();
-        }),
-      { threshold: 0.5 },
-    );
-    io.observe(v);
-    return () => io.disconnect();
-  }, [reduced]);
-  return (
-    <video
-      ref={ref}
-      className="film"
-      controls
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      poster={`${process.env.PUBLIC_URL}/story/poster.jpg`}
-      aria-label="35-second silent film of my career, with on-screen captions"
-    >
-      <source src={`${process.env.PUBLIC_URL}/story/story.mp4`} type="video/mp4" />
-    </video>
-  );
-};
+const StoryFilm: React.FC = () => (
+  <video
+    className="film"
+    controls
+    playsInline
+    preload="metadata"
+    poster={`${process.env.PUBLIC_URL}/story/poster.jpg`}
+    aria-label="38-second film of my career, with voiceover, music and on-screen captions"
+  >
+    <source src={`${process.env.PUBLIC_URL}/story/story.mp4`} type="video/mp4" />
+  </video>
+);
 
 const App: React.FC = () => {
   const reduced = usePrefersReducedMotion();
@@ -166,7 +145,7 @@ const App: React.FC = () => {
           </p>
           <div className="hero__cta">
             <a className="btn btn--solid" href="#story">
-              Watch my story · 35 s
+              Watch my story · 38 s
             </a>
             <a className="btn" href={person.cv} download>
               Download CV
@@ -189,10 +168,10 @@ const App: React.FC = () => {
         <section id="story" className="story" aria-labelledby="story-title">
           <div className="story__film">
             <h2 id="story-title" className="story__title">
-              My story, in 35 seconds
+              My story, in 38 seconds
             </h2>
-            <StoryFilm reduced={reduced} />
-            <p className="story__note">Silent, with captions. Made with OpenMontage and Remotion.</p>
+            <StoryFilm />
+            <p className="story__note">Press play for sound: voiceover and music. Captions are on screen. Made with OpenMontage and Remotion.</p>
           </div>
           <div className="story__key">
             <h3>How to read this page</h3>
@@ -256,7 +235,6 @@ const App: React.FC = () => {
                 <h3 className="feature__title">{sentinelCopy.title}</h3>
                 <p className="feature__body">{sentinelCopy.body}</p>
                 <Decision text={sentinelCopy.hardCall} />
-                <SentinelDemo />
               </div>
             )}
             {l.id === 'evidence' && (
