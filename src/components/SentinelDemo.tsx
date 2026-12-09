@@ -102,16 +102,16 @@ export const SentinelDemo: React.FC = () => {
   let why: string;
   if (rulesConfident) {
     level = met >= 3 ? 'RED' : 'GREEN';
-    tier = 'Tier 1: deterministic rules';
-    why = 'The rules are confident, so the large model is never called. Fast, cheap, and independent of AI uptime.';
+    tier = 'Fast path: simple rules decide';
+    why = 'The rules are confident, so the big AI model is never called. It is fast, cheap, and works even if the AI is down.';
   } else if (offline) {
     level = 'YELLOW';
-    tier = 'Fallback: rules only';
-    why = 'The AI is offline and the rules can’t settle this one. It still alerts, escalating to YELLOW for clinician review instead of guessing.';
+    tier = 'AI is offline: safe fallback';
+    why = 'The rules can’t settle this one and the AI is down. It still raises an alert: YELLOW, for a clinician to review, instead of guessing.';
   } else {
     level = s.council;
-    tier = 'Tier 2: council deliberates';
-    why = 'Rules are split, so the large model is allowed. Predictor and narrative analyst agree, and cross-examination upgrades the alert.';
+    tier = 'Slow path: the AI council debates';
+    why = 'The rules are split, so the big AI model is allowed to weigh in. The predictor and the note-reader agree, and the cross-examination upgrades the alert.';
   }
 
   useEffect(() => {
@@ -130,6 +130,7 @@ export const SentinelDemo: React.FC = () => {
 
   return (
     <div className="demo">
+      <p className="demo__try">Try it: pick a patient, then switch the AI off and see what happens.</p>
       <div className="demo__controls">
         <div role="group" aria-label="Patient scenario" className="seg">
           {SCENARIOS.map((x) => (
@@ -169,15 +170,15 @@ export const SentinelDemo: React.FC = () => {
           <p className="agent__sub">{offline && !rulesConfident ? 'not consulted' : 'illustrative risk score'}</p>
         </div>
         <div className={`agent${phase >= 1 ? ' on' : ''}${offline && !rulesConfident ? ' off' : ''}`}>
-          <h4>Narrative analyst</h4>
+          <h4>Note reader</h4>
           <p className="agent__big">{offline && !rulesConfident ? '–' : s.narrative > 0.5 ? 'Flag' : 'Clear'}</p>
           <p className="agent__sub">“{s.note}”</p>
         </div>
         <div className={`agent${phase >= 1 ? ' on' : ''}`}>
-          <h4>Carbon budget</h4>
+          <h4>Budget controller</h4>
           <p className="agent__big">{rulesConfident ? 'Skip' : offline ? 'N/A' : 'Allow'}</p>
           <p className="agent__sub">
-            {rulesConfident ? 'large model not needed' : offline ? 'large model unavailable' : 'large model may deliberate'}
+            {rulesConfident ? 'big model not needed' : offline ? 'big model unavailable' : 'big model may weigh in'}
           </p>
         </div>
       </div>

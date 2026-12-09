@@ -12,7 +12,7 @@ export const person = {
   github: 'https://github.com/ai-engineer-devansh-singh/',
   cv: '/DevanshSingh_Resume.pdf',
   headline:
-    'I ship production LLM features, agentic platforms and the full-stack systems around them, from model to deployed product.',
+    'I’m an AI engineer in Dublin. I build AI products end to end: the app, the backend, the AI itself, and the servers it runs on.',
   summary:
     '5+ years shipping production AI systems, mobile apps and cloud infrastructure. MSc in Artificial Intelligence, First Class Honours (1.1), National College of Ireland.',
 };
@@ -35,6 +35,7 @@ export interface Layer {
   id: string;
   n: string;
   word: string;
+  what: string; // plain-English label
   line: string;
   bg: string;
   ink: string;
@@ -50,7 +51,8 @@ export const layers: Layer[] = [
     id: 'interface',
     n: '01',
     word: 'INTERFACE',
-    line: 'Where people touch it.',
+    what: 'What you see',
+    line: 'The part people see and touch.',
     bg: '#D5FF3F',
     ink: '#0B0B0B',
     mute: 'rgba(11,11,11,0.7)',
@@ -80,7 +82,8 @@ export const layers: Layer[] = [
     id: 'services',
     n: '02',
     word: 'SERVICES',
-    line: 'What it talks to.',
+    what: 'What it talks to',
+    line: 'The part that talks to everything else.',
     bg: '#FFD21F',
     ink: '#0B0B0B',
     mute: 'rgba(11,11,11,0.72)',
@@ -109,10 +112,11 @@ export const layers: Layer[] = [
     id: 'intelligence',
     n: '03',
     word: 'INTELLIGENCE',
-    line: 'What decides.',
-    bg: '#2B3BFF',
-    ink: '#FFFFFF',
-    mute: 'rgba(255,255,255,0.78)',
+    what: 'What decides',
+    line: 'The part that makes the decisions.',
+    bg: '#FF8FC8',
+    ink: '#0B0B0B',
+    mute: 'rgba(11,11,11,0.72)',
     object: 'intelligence',
     alt: 'A pocket-watch movement',
     items: [
@@ -132,10 +136,11 @@ export const layers: Layer[] = [
     id: 'evidence',
     n: '04',
     word: 'EVIDENCE',
-    line: 'What proves it.',
-    bg: '#FF8FC8',
-    ink: '#0B0B0B',
-    mute: 'rgba(11,11,11,0.72)',
+    what: 'What proves it',
+    line: 'The part that proves it works.',
+    bg: '#2B3BFF',
+    ink: '#FFFFFF',
+    mute: 'rgba(255,255,255,0.78)',
     object: 'evidence',
     alt: 'A stethoscope',
     items: [
@@ -150,7 +155,8 @@ export const layers: Layer[] = [
     id: 'infra',
     n: '05',
     word: 'INFRA',
-    line: 'What keeps it up.',
+    what: 'What keeps it running',
+    line: 'The part that keeps it running.',
     bg: '#0B0B0B',
     ink: '#F1EDE4',
     mute: 'rgba(241,237,228,0.74)',
@@ -176,7 +182,7 @@ export const layers: Layer[] = [
   },
 ];
 
-// "The hard call" lines are paraphrased from cv.md / article-digest.md only.
+// "The key decision" lines are paraphrased from cv.md / article-digest.md only.
 export const sentinelCopy = {
   kicker: '1st Prize, Citi Upstart Global',
   title: 'SENTINEL Protocol',
@@ -307,3 +313,95 @@ export const achievements = [
   'Erasmus+ Blended Intensive Programme, ICAM Toulouse (Jun–Jul 2026)',
   'Published at ICSMDI 2023: blockchain and smart contracts review',
 ];
+
+export interface Step {
+  when: string;
+  org: string;
+  title: string;
+  result: string;
+  layers: number[]; // indexes into `layers` this role touched
+  more: string[];
+}
+
+// The story, oldest first. `layers` colours each role by what it touched.
+export const path: Step[] = [
+  {
+    when: '2021',
+    org: 'ValueCoders',
+    title: 'Associate Software Developer',
+    result: 'Shipped apps and APIs for 50,000+ users and cut load times by 30%.',
+    layers: [0, 1],
+    more: [
+      'Secure REST APIs handling 10,000+ daily transactions, with OAuth 2.0 / OIDC, SAML SSO and RBAC.',
+      'React Native apps on the App Store and Play Store, tuned for low-end devices.',
+      'GPT-powered chatbot and real-time translation across three production projects.',
+    ],
+  },
+  {
+    when: '2024',
+    org: 'MadvIT Solutions',
+    title: 'Senior Software Engineer',
+    result: 'Led 3 engineers on an AI marketplace: 1,500+ users, 1,000+ daily transactions.',
+    layers: [1, 2],
+    more: [
+      'Node.js / NestJS microservices on PostgreSQL and Redis Cluster, with Kafka event streaming.',
+      'An LLM pipeline that replaced 40% of manual onboarding work.',
+      'Airflow and dbt pipelines feeding a BigQuery analytics warehouse.',
+    ],
+  },
+  {
+    when: '2025',
+    org: 'Deloitte USI',
+    title: 'Consultant, Software Development',
+    result: 'Built a RAG assistant used by 500+ colleagues, and fixed 12+ blocking bugs in 72 hours.',
+    layers: [2, 3, 4],
+    more: [
+      'LangChain, GPT-4 and pgvector policy assistant: answers in seconds instead of hours.',
+      '+25% cross-sell and +18% retention from A/B-validated recommendation models.',
+      'Top Quarterly Performance recognition for the 72-hour defect sprint.',
+    ],
+  },
+  {
+    when: '2025',
+    org: 'National College of Ireland, Dublin',
+    title: 'MSc in Artificial Intelligence',
+    result: 'First Class Honours (1.1). Thesis: clinical question answering for migraine.',
+    layers: [2, 3],
+    more: ['Modules include Machine Learning, Engineering & Evaluating AI, Intelligent Agents, and Data Governance & Ethics.'],
+  },
+  {
+    when: 'Nov 2025',
+    org: 'Medinova AI',
+    title: 'Founding AI Engineer',
+    result: 'A patient medical passport app with HIPAA-grade security. 3rd at Citi Upstart Dragon’s Den.',
+    layers: [0, 4],
+    more: [
+      'React Native app with offline sync for clinics with unreliable connectivity.',
+      'AES-256 at rest, TLS 1.3 in transit, and audit logging for clinical governance.',
+    ],
+  },
+  {
+    when: 'Jan 2026',
+    org: 'MyRadiq',
+    title: 'Founding Engineer',
+    result: 'Launched on both app stores. #31 on ProductHunt. Selected for Balderton Launched.',
+    layers: [0, 1, 2, 4],
+    more: [
+      'Owned frontend, backend, AI integration and Terraform deployment pipelines.',
+      'OAuth 2.0 / OIDC SSO, AES-256 and TLS 1.3, with Prometheus and Grafana observability.',
+    ],
+  },
+  {
+    when: 'Jun 2026',
+    org: 'TwentyFour26, San Francisco (remote)',
+    title: 'AI Engineering Intern',
+    result: 'AI that reads CAD files to check whether a part can actually be machined.',
+    layers: [2, 3],
+    more: [
+      'Python pipelines extracting geometric features (holes, pockets, slots) from CAD/STEP files.',
+      'Design-for-manufacturability checks that flag thin walls, deep pockets and inaccessible geometry.',
+    ],
+  },
+];
+
+export const lookingFor = 'AI/ML Engineer · Full Stack AI Engineer · GenAI Engineer';

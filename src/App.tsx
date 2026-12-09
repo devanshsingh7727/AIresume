@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import './App.css';
 import { Layer } from './components/Layer';
 import { SentinelDemo } from './components/SentinelDemo';
@@ -7,13 +7,14 @@ import {
   person,
   proof,
   layers,
+  path,
   sentinelCopy,
   thesisCopy,
-  experience,
   skills,
   education,
   certifications,
   achievements,
+  lookingFor,
 } from './data/profile';
 
 const Preloader: React.FC<{ onDone: () => void }> = ({ onDone }) => {
@@ -38,12 +39,53 @@ const Preloader: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   );
 };
 
-const HardCall: React.FC<{ text: string }> = ({ text }) => (
+const Decision: React.FC<{ text: string }> = ({ text }) => (
   <div className="hardcall">
-    <h3>The hard call</h3>
+    <h3>The key decision</h3>
     <p>{text}</p>
   </div>
 );
+
+const Dots: React.FC<{ on: number[] }> = ({ on }) => (
+  <span className="dots" role="img" aria-label={`Touched layers: ${on.map((i) => layers[i].what).join(', ')}`}>
+    {layers.map((l, i) => (
+      <i key={l.id} className={on.includes(i) ? 'on' : ''} style={{ background: on.includes(i) ? l.bg : 'transparent' }} />
+    ))}
+  </span>
+);
+
+const StoryFilm: React.FC<{ reduced: boolean }> = ({ reduced }) => {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || reduced || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) v.play().catch(() => undefined);
+          else v.pause();
+        }),
+      { threshold: 0.5 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, [reduced]);
+  return (
+    <video
+      ref={ref}
+      className="film"
+      controls
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      poster={`${process.env.PUBLIC_URL}/story/poster.jpg`}
+      aria-label="35-second silent film of my career, with on-screen captions"
+    >
+      <source src={`${process.env.PUBLIC_URL}/story/story.mp4`} type="video/mp4" />
+    </video>
+  );
+};
 
 const App: React.FC = () => {
   const reduced = usePrefersReducedMotion();
@@ -55,7 +97,6 @@ const App: React.FC = () => {
     if (reduced) setReady(true);
   }, [reduced]);
 
-  // Depth rail: which layer is on screen.
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return;
     const io = new IntersectionObserver(
@@ -72,8 +113,8 @@ const App: React.FC = () => {
   return (
     <div className={`site${ready ? ' site--ready' : ''}`}>
       {!ready && !reduced && <Preloader onDone={done} />}
-      <a className="skip" href="#interface">
-        Skip to work
+      <a className="skip" href="#story">
+        Skip to my story
       </a>
 
       <header className="nav">
@@ -81,17 +122,20 @@ const App: React.FC = () => {
           DS
         </a>
         <nav aria-label="Primary">
+          <a href="#story">Story</a>
           <a href="#interface">Work</a>
-          <a href="#experience">Experience</a>
+          <a href="#background">Background</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
 
-      <nav className="rail" aria-label="Depth">
+      <nav className="rail" aria-label="Where you are in the stack">
         {layers.map((l) => (
           <a key={l.id} href={`#${l.id}`} className={active === l.id ? 'on' : ''} aria-current={active === l.id ? 'true' : undefined}>
-            <span>{l.n}</span>
-            <em>{l.word.charAt(0) + l.word.slice(1).toLowerCase()}</em>
+            <i style={{ background: l.bg }} aria-hidden="true" />
+            <span>
+              {l.n} {l.what}
+            </span>
           </a>
         ))}
       </nav>
@@ -101,6 +145,13 @@ const App: React.FC = () => {
           <p className="hero__top">
             {person.role} <span>·</span> {person.location}
           </p>
+          <img
+            className="hero__totem"
+            src={`${process.env.PUBLIC_URL}/objects/totem.webp`}
+            alt="Five objects stacked like a tower: a phone, cables, a watch movement, a stethoscope and a shipping container, standing for the five layers of a product"
+            width={325}
+            height={1100}
+          />
           <h1 id="hero-title" className="hero__title">
             <span className="line">
               <span>{person.first}</span>
@@ -109,11 +160,15 @@ const App: React.FC = () => {
               <span>{person.last}</span>
             </span>
           </h1>
-          <p className="hero__lede">
-            I work <em>every</em> layer of the stack, from the screen in your hand to the cluster it runs on.
+          <p className="hero__lede">{person.headline}</p>
+          <p className="hero__open">
+            <b>Open to:</b> {lookingFor}
           </p>
           <div className="hero__cta">
-            <a className="btn btn--solid" href={person.cv} download>
+            <a className="btn btn--solid" href="#story">
+              Watch my story · 35 s
+            </a>
+            <a className="btn" href={person.cv} download>
               Download CV
             </a>
             <a className="btn" href={`mailto:${person.email}`}>
@@ -129,9 +184,68 @@ const App: React.FC = () => {
               </li>
             ))}
           </ul>
-          <a className="hero__down" href="#interface">
-            Descend <span aria-hidden="true">↓</span>
-          </a>
+        </section>
+
+        <section id="story" className="story" aria-labelledby="story-title">
+          <div className="story__film">
+            <h2 id="story-title" className="story__title">
+              My story, in 35 seconds
+            </h2>
+            <StoryFilm reduced={reduced} />
+            <p className="story__note">Silent, with captions. Made with OpenMontage and Remotion.</p>
+          </div>
+          <div className="story__key">
+            <h3>How to read this page</h3>
+            <p>
+              Every product has five layers. Scroll down the stack: each layer has its own colour, and the deeper you go, the darker it gets.
+            </p>
+            <ol className="key">
+              {layers.map((l) => (
+                <li key={l.id}>
+                  <a href={`#${l.id}`}>
+                    <i style={{ background: l.bg }} aria-hidden="true" />
+                    <span>
+                      <b>
+                        {l.n} {l.word.charAt(0) + l.word.slice(1).toLowerCase()}
+                      </b>
+                      {l.what}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="path" className="paper path" aria-labelledby="path-title">
+          <h2 id="path-title" className="paper__title">
+            The path
+          </h2>
+          <p className="path__intro">Oldest first. The dots show which layers each role touched.</p>
+          <ol className="timeline">
+            {path.map((s) => (
+              <li key={s.org + s.when}>
+                <div className="timeline__when">
+                  {s.when}
+                  <Dots on={s.layers} />
+                </div>
+                <div>
+                  <h3>
+                    {s.title} <span>· {s.org}</span>
+                  </h3>
+                  <p className="timeline__result">{s.result}</p>
+                  <details>
+                    <summary>More detail</summary>
+                    <ul>
+                      {s.more.map((m) => (
+                        <li key={m}>{m}</li>
+                      ))}
+                    </ul>
+                  </details>
+                </div>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {layers.map((l) => (
@@ -141,7 +255,7 @@ const App: React.FC = () => {
                 <p className="items__meta">{sentinelCopy.kicker}</p>
                 <h3 className="feature__title">{sentinelCopy.title}</h3>
                 <p className="feature__body">{sentinelCopy.body}</p>
-                <HardCall text={sentinelCopy.hardCall} />
+                <Decision text={sentinelCopy.hardCall} />
                 <SentinelDemo />
               </div>
             )}
@@ -150,7 +264,7 @@ const App: React.FC = () => {
                 <p className="items__meta">{thesisCopy.kicker}</p>
                 <h3 className="feature__title">{thesisCopy.title}</h3>
                 <p className="feature__body">{thesisCopy.body}</p>
-                <HardCall text={thesisCopy.hardCall} />
+                <Decision text={thesisCopy.hardCall} />
                 <ol className="pipeline">
                   {thesisCopy.steps.map((st, i) => (
                     <li key={st.name}>
@@ -167,29 +281,10 @@ const App: React.FC = () => {
           </Layer>
         ))}
 
-        <section id="experience" className="paper" aria-labelledby="exp-title">
-          <h2 id="exp-title" className="paper__title">
-            The receipts
+        <section id="background" className="paper" aria-labelledby="bg-title">
+          <h2 id="bg-title" className="paper__title">
+            Background
           </h2>
-          <ol className="timeline">
-            {experience.map((r) => (
-              <li key={r.org + r.when}>
-                <div className="timeline__when">{r.when}</div>
-                <div>
-                  <h3>
-                    {r.title} <span>· {r.org}</span>
-                  </h3>
-                  <p className="timeline__place">{r.place}</p>
-                  <ul>
-                    {r.points.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ol>
-
           <div className="paper__cols">
             <div>
               <h3 className="paper__sub">Skills</h3>
