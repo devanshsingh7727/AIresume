@@ -93,7 +93,7 @@ export const layers: Layer[] = [
       {
         title: 'AI digital-asset marketplace',
         meta: '1,500+ users at launch · 1,000+ daily transactions',
-        text: 'Owned the architecture end to end: Node.js and NestJS microservices on PostgreSQL and a Redis Cluster, with Kafka event streaming. Led a team of 3 (MadvIT).',
+        text: 'Owned the architecture end to end: Node.js and NestJS microservices on PostgreSQL and a Redis Cluster, with Kafka event streaming. Led a team of 6 (MadvIT).',
       },
       {
         title: 'Secure APIs at scale',
@@ -265,7 +265,7 @@ export const experience: Role[] = [
     title: 'Senior Software Engineer',
     points: [
       'AI digital-asset marketplace: 1,500+ users at launch, 1,000+ daily transactions on a Kafka-backed microservice backend.',
-      'LLM metadata pipeline that replaced 40% of manual onboarding work; led a team of 3.',
+      'LLM metadata pipeline that replaced 40% of manual onboarding work; led a team of 6.',
     ],
   },
   {
@@ -341,7 +341,7 @@ export const path: Step[] = [
     when: '2024',
     org: 'MadvIT Solutions',
     title: 'Senior Software Engineer',
-    result: 'Led 3 engineers on an AI marketplace: 1,500+ users, 1,000+ daily transactions.',
+    result: 'Led a team of 6 on an AI marketplace: 1,500+ users, 1,000+ daily transactions.',
     layers: [1, 2],
     more: [
       'Node.js / NestJS microservices on PostgreSQL and Redis Cluster, with Kafka event streaming.',
