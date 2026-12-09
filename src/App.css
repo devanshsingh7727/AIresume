@@ -224,3 +224,7 @@ a { color: inherit; }
 .layer__object canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .layer__object--spin img { opacity: 0; }
 .layer__object--spin canvas { opacity: 1; }
+
+.film__wrap { position: relative; }
+.film__sound { position: absolute; top: 0.8rem; right: 0.8rem; z-index: 2; background: var(--paper); color: var(--black); border: 2px solid var(--black); border-radius: 999px; padding: 0.5rem 1rem; font: 700 0.85rem var(--body); cursor: pointer; }
+.film__sound:hover, .film__sound:focus-visible { background: #D5FF3F; }

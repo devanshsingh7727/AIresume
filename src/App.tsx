@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import './App.css';
 import { Layer } from './components/Layer';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
@@ -53,18 +53,70 @@ const Dots: React.FC<{ on: number[] }> = ({ on }) => (
   </span>
 );
 
-const StoryFilm: React.FC = () => (
-  <video
-    className="film"
-    controls
-    playsInline
-    preload="metadata"
-    poster={`${process.env.PUBLIC_URL}/story/poster.jpg`}
-    aria-label="35-second film of my career, with voiceover, music and on-screen captions"
-  >
-    <source src={`${process.env.PUBLIC_URL}/story/story.mp4`} type="video/mp4" />
-  </video>
-);
+const StoryFilm: React.FC<{ reduced: boolean }> = ({ reduced }) => {
+  const ref = useRef<HTMLVideoElement>(null);
+  const autoPaused = useRef(false); // true while WE paused it because it scrolled away
+  const userPaused = useRef(false); // true if the visitor paused it themselves
+  const [muted, setMuted] = useState(true);
+
+  // Play (muted) when at least half the film is on screen; pause when it leaves.
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || reduced || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            if (!userPaused.current) v.play().catch(() => undefined);
+          } else if (!v.paused) {
+            autoPaused.current = true;
+            v.pause();
+          }
+        }),
+      { threshold: 0.5 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, [reduced]);
+
+  const onPause = () => {
+    if (autoPaused.current) autoPaused.current = false;
+    else if (!ref.current?.ended) userPaused.current = true;
+  };
+  const onPlay = () => {
+    userPaused.current = false;
+  };
+
+  const toggleSound = () => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    if (!v.muted && v.paused) v.play().catch(() => undefined);
+  };
+
+  return (
+    <div className="film__wrap">
+      <video
+        ref={ref}
+        className="film"
+        controls
+        muted
+        playsInline
+        preload="metadata"
+        poster={`${process.env.PUBLIC_URL}/story/poster.jpg`}
+        aria-label="35-second film of my career, with voiceover, music and on-screen captions"
+        onPause={onPause}
+        onPlay={onPlay}
+        onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
+      >
+        <source src={`${process.env.PUBLIC_URL}/story/story.mp4`} type="video/mp4" />
+      </video>
+      <button type="button" className="film__sound" onClick={toggleSound} aria-pressed={!muted}>
+        {muted ? 'Unmute: tap for sound' : 'Mute'}
+      </button>
+    </div>
+  );
+};
 
 const App: React.FC = () => {
   const reduced = usePrefersReducedMotion();
@@ -170,8 +222,8 @@ const App: React.FC = () => {
             <h2 id="story-title" className="story__title">
               My story, in 35 seconds
             </h2>
-            <StoryFilm />
-            <p className="story__note">Press play for sound: voiceover and music. Captions are on screen. Made with OpenMontage and Remotion.</p>
+            <StoryFilm reduced={reduced} />
+            <p className="story__note">Plays muted as you scroll to it. Tap Unmute for the voiceover and music. Made with OpenMontage and Remotion.</p>
           </div>
           <div className="story__key">
             <h3>How to read this page</h3>
