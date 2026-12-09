@@ -111,6 +111,7 @@ const StoryFilm: React.FC<{ reduced: boolean }> = ({ reduced }) => {
       >
         <source src={`${process.env.PUBLIC_URL}/story/story.mp4`} type="video/mp4" />
       </video>
+      {muted && <button type="button" className="film__tap" aria-label="Unmute the film" onClick={toggleSound} />}
       <button type="button" className="film__sound" onClick={toggleSound} aria-pressed={!muted}>
         {muted ? 'Unmute: tap for sound' : 'Mute'}
       </button>
