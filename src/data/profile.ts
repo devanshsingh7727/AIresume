@@ -19,7 +19,7 @@ export const person = {
 
 export const proof = [
   { value: '1st', label: 'Citi Upstart Global', note: 'SENTINEL Protocol' },
-  { value: '#31', label: 'ProductHunt', note: 'MyRadiq launch day' },
+  { value: '#31', label: 'ProductHunt', note: 'Radiq launch day' },
   { value: '500+', label: 'Employees using the RAG assistant', note: 'Deloitte USI' },
   { value: '1,000+', label: 'Daily transactions', note: 'AI marketplace, MadvIT' },
 ];
@@ -60,9 +60,9 @@ export const layers: Layer[] = [
     alt: 'A smartphone',
     items: [
       {
-        title: 'MyRadiq',
+        title: 'Radiq',
         meta: '#31 on ProductHunt · Balderton Launched',
-        text: 'Founded and shipped on iOS and Android with React Native. Product managers ask in plain language and get answers from development data, with no engineer in the loop.',
+        text: 'A desktop app for macOS and Windows that watches how you work, spots the tasks you repeat, and offers to automate them. It runs on your machine, and nothing leaves unless you send it. I am the CTO.',
         link: { href: 'https://producthunt.com/posts/myradiq', label: 'ProductHunt' },
       },
       {
@@ -171,7 +171,7 @@ export const layers: Layer[] = [
       {
         title: 'Terraform and Kubernetes',
         meta: 'CI/CD · multi-environment',
-        text: 'Stabilised pipelines and containerised deployments at Deloitte. Terraform-managed environments and Prometheus and Grafana observability at MyRadiq.',
+        text: 'Stabilised pipelines and containerised deployments at Deloitte. Terraform-managed environments and Prometheus and Grafana observability at Radiq.',
       },
       {
         title: 'Regulated by design',
@@ -229,11 +229,11 @@ export const experience: Role[] = [
   },
   {
     when: 'Jan 2026 – now',
-    org: 'MyRadiq',
+    org: 'Radiq',
     place: 'Remote',
-    title: 'Founding Engineer',
+    title: 'CTO',
     points: [
-      'AI product intelligence platform on iOS, Android and web; #31 on ProductHunt, selected for Balderton Launched.',
+      'Desktop AI that spots the tasks you repeat and offers to automate them, running on your machine; #31 on ProductHunt, selected for Balderton Launched.',
       'Owned frontend, backend, AI integration and Terraform deployment pipelines.',
     ],
   },
@@ -308,7 +308,7 @@ export const achievements = [
   '1st Prize, Citi Upstart Global: SENTINEL Protocol',
   '3rd Position, Citi Upstart Dragon’s Den: Medinova AI',
   'Selected for Balderton Launched (Balderton Capital)',
-  '#31 on ProductHunt: MyRadiq launch day',
+  '#31 on ProductHunt: Radiq launch day',
   'Top Quarterly Performance recognition, Deloitte USI',
   'Erasmus+ Blended Intensive Programme, ICAM Toulouse (Jun–Jul 2026)',
   'Published at ICSMDI 2023: blockchain and smart contracts review',
@@ -382,11 +382,12 @@ export const path: Step[] = [
   },
   {
     when: 'Jan 2026',
-    org: 'MyRadiq',
-    title: 'Founding Engineer',
-    result: 'AI that gets product managers and developers on the same page. #31 on ProductHunt, selected for Balderton Launched.',
+    org: 'Radiq',
+    title: 'CTO',
+    result: 'CTO of a desktop app that spots the tasks you repeat and offers to automate them. #31 on ProductHunt, selected for Balderton Launched.',
     layers: [0, 1, 2, 4],
     more: [
+      'Runs on your machine on macOS and Windows: nothing leaves unless you send it, and uninstalling deletes everything.',
       'Owned frontend, backend, AI integration and Terraform deployment pipelines.',
       'OAuth 2.0 / OIDC SSO, AES-256 and TLS 1.3, with Prometheus and Grafana observability.',
     ],
