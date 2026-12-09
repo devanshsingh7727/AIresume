@@ -66,7 +66,7 @@ a { color: inherit; }
 /* ---------- layers ---------- */
 .layer { --line: color-mix(in srgb, var(--ink) 35%, transparent); background: var(--bg); color: var(--ink); padding: clamp(3rem, 9vh, 6rem) var(--pad) clamp(4rem, 12vh, 8rem); position: relative; overflow: hidden; }
 .layer__top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.85rem; margin-bottom: 0.4rem; }
-.word { margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(4.5rem, 24.5vw, 32rem); line-height: 0.86; white-space: nowrap; position: relative; z-index: 1; display: flex; }
+.word { margin: 0; max-width: 100%; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: min(clamp(4.5rem, 24.5vw, 32rem), calc((100vw - 2 * var(--pad)) / (var(--len, 8) * 0.52))); line-height: 0.86; white-space: nowrap; position: relative; z-index: 1; display: flex; }
 .word__mask { display: inline-block; flex: none; overflow: hidden; padding-top: 0.04em; }
 .word__ch { display: inline-block; transform: translateY(105%); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .word--in .word__ch { transform: none; }
