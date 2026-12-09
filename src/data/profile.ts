@@ -384,7 +384,7 @@ export const path: Step[] = [
     when: 'Jan 2026',
     org: 'MyRadiq',
     title: 'Founding Engineer',
-    result: 'Launched on both app stores. #31 on ProductHunt. Selected for Balderton Launched.',
+    result: 'AI that gets product managers and developers on the same page. #31 on ProductHunt, selected for Balderton Launched.',
     layers: [0, 1, 2, 4],
     more: [
       'Owned frontend, backend, AI integration and Terraform deployment pipelines.',
