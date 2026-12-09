@@ -21,6 +21,10 @@ export const Layer: React.FC<{ data: LayerData; children?: React.ReactNode }> = 
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (!el || !canvas || !ctx || reduced || !('IntersectionObserver' in window)) return;
+    // Respect Data Saver; on small or low-memory devices load every second frame.
+    const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+    if (nav.connection?.saveData) return;
+    const step = window.matchMedia('(max-width: 860px)').matches || (nav.deviceMemory !== undefined && nav.deviceMemory < 4) ? 2 : 1;
     let cancelled = false;
     let started = false;
 
@@ -74,8 +78,8 @@ export const Layer: React.FC<{ data: LayerData; children?: React.ReactNode }> = 
       setSpin(true);
       update();
       window.addEventListener('scroll', onScroll, { passive: true });
-      for (let i = 1; i < FRAMES && !cancelled; i += 4) {
-        await Promise.all([i, i + 1, i + 2, i + 3].filter((n) => n < FRAMES).map(load));
+      for (let i = step; i < FRAMES && !cancelled; i += 4 * step) {
+        await Promise.all([0, 1, 2, 3].map((k) => i + k * step).filter((n) => n < FRAMES).map(load));
         update();
       }
     };

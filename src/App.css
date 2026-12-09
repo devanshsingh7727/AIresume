@@ -211,7 +211,7 @@ a { color: inherit; }
   .story { grid-template-columns: 1fr; }
 }
 
-.hero__totem { position: absolute; right: clamp(1rem, 8vw, 9rem); top: 4.5rem; height: min(82vh, 52rem); width: auto; z-index: 2; filter: drop-shadow(0 30px 28px rgba(0, 0, 0, 0.25)); animation: totem-float 7s ease-in-out infinite; pointer-events: none; }
+.hero__totem { position: absolute; right: clamp(1rem, 8vw, 9rem); top: 5.2rem; height: min(70vh, 46rem); width: auto; z-index: 2; filter: drop-shadow(0 30px 28px rgba(0, 0, 0, 0.25)); animation: totem-float 7s ease-in-out infinite; pointer-events: none; }
 @keyframes totem-float { 50% { transform: translateY(-12px) rotate(1.2deg); } }
 @media (max-width: 860px) {
   .hero__totem { position: static; order: 10; align-self: center; height: 40vh; margin: 1.5rem 0 0; }
@@ -230,3 +230,13 @@ a { color: inherit; }
 .film__sound:hover, .film__sound:focus-visible { background: #D5FF3F; }
 .film__tap { position: absolute; inset: 0 0 3.6rem 0; z-index: 1; background: transparent; border: 0; padding: 0; cursor: pointer; }
 .film__tap:focus-visible { outline: 3px solid #D5FF3F; outline-offset: -3px; }
+
+/* v4.10 polish */
+@media (max-width: 1100px) { .rail { display: none; } }
+@media (max-width: 860px) {
+  .layer__top { flex-direction: column; gap: 0.15rem; }
+}
+
+/* tap targets: bigger hit areas, same visual size */
+.nav nav a, .nav > a { padding: 0.65rem 0.45rem; margin: -0.65rem -0.45rem; }
+.timeline summary { padding: 0.55rem 0; }

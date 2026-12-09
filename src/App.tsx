@@ -28,7 +28,12 @@ const Preloader: React.FC<{ onDone: () => void }> = ({ onDone }) => {
       else onDone();
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    // Safety net: never hold the page hostage if animation frames are throttled.
+    const fallback = window.setTimeout(onDone, 1600);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(fallback);
+    };
   }, [onDone]);
   return (
     <div className="preloader" role="status" aria-label="Loading">
