@@ -24,62 +24,155 @@ export const proof = [
   { value: '1,000+', label: 'Daily transactions', note: 'AI marketplace, MadvIT' },
 ];
 
-export interface Chapter {
-  id: string;
+export interface Item {
   title: string;
-  kicker: string;
-  accent: string;
-  glow: string;
-  frames: number;
-  blurb: string;
-  body: string;
-  stack: string[];
+  meta: string;
+  text: string;
   link?: { href: string; label: string };
 }
 
-// The one pinned, scroll-scrubbed moment (generated with OpenMontage).
-export const launch: Chapter = {
-  id: 'myradiq',
-  title: 'MyRadiq',
-  kicker: '#31 on ProductHunt · Balderton Launched',
-  accent: '#a48bff',
-  glow: 'rgba(120, 90, 255, 0.36)',
-  frames: 48,
-  blurb: 'Product managers ask in plain language and get answers from development data.',
-  body:
-    'Founded and shipped on iOS and Android with React Native, from prototype to public release. LLM insight generation and vector retrieval mean answers come without an engineer in the loop. It launched at #31 on ProductHunt and earned a place in Balderton Launched, Balderton Capital’s founder cohort.',
-  stack: ['Next.js', 'Node.js', 'React Native', 'MongoDB', 'PostgreSQL', 'Pinecone', 'Terraform'],
-  link: { href: 'https://producthunt.com/posts/myradiq', label: 'View on ProductHunt' },
-};
-
-export interface Card {
+export interface Layer {
   id: string;
-  title: string;
-  kicker: string;
-  accent: string;
-  body: string;
-  stack: string[];
-  link?: { href: string; label: string };
+  n: string;
+  word: string;
+  line: string;
+  bg: string;
+  ink: string;
+  mute: string;
+  object: string;
+  alt: string;
+  items: Item[];
 }
 
-export const also: Card[] = [
+// The concept: a descent through the stack. Every fact below comes from cv.md / profile.yml.
+export const layers: Layer[] = [
   {
-    id: 'copilot',
-    title: 'BuildaCopilot',
-    kicker: 'AI agent marketplace',
-    accent: '#ffb23d',
-    body: 'Build, publish and monetise LLM-powered copilots. 50+ secure APIs (JWT, OAuth 2.0, rate limiting, token-based metering), streaming chat with real-time agent orchestration and MCP-compliant tool interfaces, PayPal payments, Azure deployment.',
-    stack: ['Next.js', 'Node.js', 'LangChain', 'Azure', 'Docker'],
-    link: { href: 'https://buildacopilot.com', label: 'buildacopilot.com' },
+    id: 'interface',
+    n: '01',
+    word: 'INTERFACE',
+    line: 'Where people touch it.',
+    bg: '#D5FF3F',
+    ink: '#0B0B0B',
+    mute: 'rgba(11,11,11,0.7)',
+    object: 'interface',
+    alt: 'A smartphone',
+    items: [
+      {
+        title: 'MyRadiq',
+        meta: '#31 on ProductHunt · Balderton Launched',
+        text: 'Founded and shipped on iOS and Android with React Native. Product managers ask in plain language and get answers from development data, with no engineer in the loop.',
+        link: { href: 'https://producthunt.com/posts/myradiq', label: 'ProductHunt' },
+      },
+      {
+        title: 'LocalLLMChat',
+        meta: 'Runs on the phone',
+        text: 'A quantised model and RAG run fully on-device, so the documents never leave it. About 1.5 s median response across 3 test devices.',
+        link: { href: 'https://github.com/ai-engineer-devansh-singh/localllmchat', label: 'Source' },
+      },
+      {
+        title: 'React Native on both stores',
+        meta: 'ValueCoders',
+        text: 'Bundle optimisation and Hermes tuning, aimed at low-end devices, cut end-user load times by 30%.',
+      },
+    ],
   },
   {
-    id: 'localllm',
-    title: 'LocalLLMChat',
-    kicker: 'On-device LLM + RAG',
-    accent: '#5fd8ff',
-    body: 'Private by construction: quantised inference (ONNX Runtime, int4/int8, GGUF) runs fully on the device, with on-device RAG over local documents. About 1.5 s median response across 3 test devices, via runtime tuning and speculative decoding.',
-    stack: ['React Native', 'TypeScript', 'ONNX Runtime', 'SQLite vectors'],
-    link: { href: 'https://github.com/ai-engineer-devansh-singh/localllmchat', label: 'Source on GitHub' },
+    id: 'services',
+    n: '02',
+    word: 'SERVICES',
+    line: 'What it talks to.',
+    bg: '#FFD21F',
+    ink: '#0B0B0B',
+    mute: 'rgba(11,11,11,0.72)',
+    object: 'services',
+    alt: 'A tangle of network cables',
+    items: [
+      {
+        title: 'AI digital-asset marketplace',
+        meta: '1,500+ users at launch · 1,000+ daily transactions',
+        text: 'Owned the architecture end to end: Node.js and NestJS microservices on PostgreSQL and a Redis Cluster, with Kafka event streaming. Led a team of 3 (MadvIT).',
+      },
+      {
+        title: 'Secure APIs at scale',
+        meta: '10,000+ daily transactions · 50,000+ users',
+        text: 'REST APIs with OAuth 2.0 / OIDC, SAML SSO and RBAC for enterprise authentication (ValueCoders).',
+      },
+      {
+        title: 'BuildaCopilot',
+        meta: '50+ secure APIs',
+        text: 'An agent marketplace: JWT auth, rate limiting, token-based metering, MCP-compliant tool interfaces, PayPal payments, deployed on Azure.',
+        link: { href: 'https://buildacopilot.com', label: 'buildacopilot.com' },
+      },
+    ],
+  },
+  {
+    id: 'intelligence',
+    n: '03',
+    word: 'INTELLIGENCE',
+    line: 'What decides.',
+    bg: '#2B3BFF',
+    ink: '#FFFFFF',
+    mute: 'rgba(255,255,255,0.78)',
+    object: 'intelligence',
+    alt: 'A pocket-watch movement',
+    items: [
+      {
+        title: 'Enterprise RAG assistant',
+        meta: '500+ employees · hours to seconds',
+        text: 'Policy retrieval with LangChain, GPT-4 and pgvector at Deloitte, with MLflow tracking retrieval quality.',
+      },
+      {
+        title: 'LLM metadata pipeline',
+        meta: 'Replaced 40% of manual onboarding',
+        text: 'GPT-4 and LangChain in production at MadvIT, making seller listings 3× faster to create.',
+      },
+    ],
+  },
+  {
+    id: 'evidence',
+    n: '04',
+    word: 'EVIDENCE',
+    line: 'What proves it.',
+    bg: '#FF8FC8',
+    ink: '#0B0B0B',
+    mute: 'rgba(11,11,11,0.72)',
+    object: 'evidence',
+    alt: 'A stethoscope',
+    items: [
+      {
+        title: 'A/B-validated recommendations',
+        meta: '+25% cross-sell · +18% retention',
+        text: 'Recommendation and segmentation models for a global D2C commerce platform, shipped behind custom bucketing and feature flags (Deloitte).',
+      },
+    ],
+  },
+  {
+    id: 'infra',
+    n: '05',
+    word: 'INFRA',
+    line: 'What keeps it up.',
+    bg: '#0B0B0B',
+    ink: '#F1EDE4',
+    mute: 'rgba(241,237,228,0.74)',
+    object: 'infra',
+    alt: 'A shipping container',
+    items: [
+      {
+        title: '72 hours, 12+ defects',
+        meta: 'Top Quarterly Performance, Deloitte USI',
+        text: 'Unblocked a major release during a critical framework migration, restored SEO-safe rendering and lifted Core Web Vitals by about 30%.',
+      },
+      {
+        title: 'Terraform and Kubernetes',
+        meta: 'CI/CD · multi-environment',
+        text: 'Stabilised pipelines and containerised deployments at Deloitte. Terraform-managed environments and Prometheus and Grafana observability at MyRadiq.',
+      },
+      {
+        title: 'Regulated by design',
+        meta: 'HIPAA · AES-256 · TLS 1.3',
+        text: 'Encryption at rest and in transit plus audit logging for clinical governance (Medinova AI).',
+      },
+    ],
   },
 ];
 
