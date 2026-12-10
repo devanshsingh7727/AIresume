@@ -63,7 +63,7 @@ export const layers: Layer[] = [
         title: 'Radiq',
         meta: '#31 on ProductHunt · Balderton Launched',
         text: 'A desktop app for macOS and Windows that watches how you work, spots the tasks you repeat, and offers to automate them. It runs on your machine, and nothing leaves unless you send it. I am the CTO.',
-        link: { href: 'https://producthunt.com/posts/myradiq', label: 'ProductHunt' },
+        link: { href: 'https://www.producthunt.com/products/radiq?launch=radiq', label: 'ProductHunt' },
       },
       {
         title: 'LocalLLMChat',
